@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Html\Helper;
@@ -57,12 +57,7 @@ class Breadcrumbs extends \Phalcon\Html\Helper\AbstractHelper
      *
      * @phpstan-var html_breadcrumb_template
      */
-    private $template = ['main' => '
-<nav%attributes%>
-    <ol>
-%items%
-    </ol>
-</nav>', 'line' => '<li%attributes%><a href=\\\"%link%\\\">%icon%%text%</a></li>', 'last' => '<li><span%attributes%>%text%</span></li>'];
+    private $template = ['main' => "\n<nav%attributes%>\n    <ol>\n%items%\n    </ol>\n</nav>", 'line' => '<li%attributes%><a href="%link%">%icon%%text%</a></li>', 'last' => '<li><span%attributes%>%text%</span></li>'];
 
     /**
      * Optional Url service used to resolve links via get().

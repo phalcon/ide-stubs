@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Acl\Adapter;
@@ -165,7 +165,7 @@ class Memory extends \Phalcon\Acl\Adapter\AbstractAdapter
      *
      * @var int
      */
-    protected $noArgumentsDefaultAction = Enum::DENY;
+    protected $noArgumentsDefaultAction = 0;
 
     /**
      * Role Inherits
@@ -573,6 +573,23 @@ class Memory extends \Phalcon\Acl\Adapter\AbstractAdapter
      * @return bool
      */
     private function invokeRule($funcAccess, int $haveAccess, $parameters, $roleObject, $componentObject, string $roleName, string $componentName, string $access): bool
+    {
+    }
+
+    /**
+     * Keeps the final decision - after the default action and the rule
+     * callback are applied - and reports it to the listeners, so that they
+     * see the same result as the caller.
+     *
+     * @phpstan-param acl_role_name      $roleName
+     * @phpstan-param acl_component_name $componentName
+     * @param mixed $roleName
+     * @param mixed $componentName
+     * @param string $access
+     * @param bool $allowed
+     * @return bool
+     */
+    private function reportAccess($roleName, $componentName, string $access, bool $allowed): bool
     {
     }
 

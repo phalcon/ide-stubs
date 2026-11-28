@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Support\Debug\Report;
@@ -16,6 +16,7 @@ use Phalcon\Contracts\Support\SupportTypes;
  * presentation logic.
  *
  * @phpstan-import-type support_debug_included_files from SupportTypes
+ * @phpstan-import-type support_debug_previous from SupportTypes
  * @phpstan-import-type support_debug_superglobal from SupportTypes
  * @phpstan-import-type support_debug_variables from SupportTypes
  */
@@ -42,6 +43,11 @@ final class ExceptionReport
     private string $message;
 
     private int $peakMemoryUsage = 0;
+
+    /**
+     * @phpstan-var list<support_debug_previous>
+     */
+    private array $previousExceptions = [];
 
     /**
      * @phpstan-var support_debug_superglobal
@@ -132,6 +138,16 @@ final class ExceptionReport
     }
 
     /**
+     * The previous exceptions of the exception, from the nearest to the first.
+     *
+     * @phpstan-return list<support_debug_previous>
+     * @return array
+     */
+    public function getPreviousExceptions(): array
+    {
+    }
+
+    /**
      * @phpstan-return support_debug_superglobal
      * @return array
      */
@@ -206,6 +222,15 @@ final class ExceptionReport
      * @return static
      */
     public function setPeakMemoryUsage(int $peakMemoryUsage): static
+    {
+    }
+
+    /**
+     * @phpstan-param list<support_debug_previous> $previousExceptions
+     * @param array $previousExceptions
+     * @return static
+     */
+    public function setPreviousExceptions(array $previousExceptions): static
     {
     }
 

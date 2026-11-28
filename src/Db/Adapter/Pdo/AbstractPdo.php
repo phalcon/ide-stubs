@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Db\Adapter\Pdo;
@@ -17,6 +17,8 @@ use Phalcon\Db\Exceptions\CannotPrepareStatement;
 use Phalcon\Db\Exceptions\InvalidBindParameter;
 use Phalcon\Db\Exceptions\MatchedParameterNotFound;
 use Phalcon\Db\Exceptions\NoActiveTransaction;
+use Phalcon\Db\Reference;
+use Phalcon\Db\ReferenceInterface;
 use Phalcon\Db\Result\PdoResult;
 use Phalcon\Db\ResultInterface;
 use Phalcon\Events\ManagerInterface;
@@ -52,7 +54,7 @@ abstract class AbstractPdo extends AbstractAdapter
     /**
      * @var string
      */
-    const string BIND_PATTERN = '/\\\\?([0-9]+)|:([a-zA-Z0-9_]+):/';
+    const string BIND_PATTERN = '/\\?([0-9]+)|:([a-zA-Z0-9_]+):/';
 
     /**
      * Last affected rows
@@ -453,6 +455,18 @@ abstract class AbstractPdo extends AbstractAdapter
      * @return static
      */
     public function setAutoReconnect(bool $autoReconnect): static
+    {
+    }
+
+    /**
+     * Builds the Phalcon\Db\Reference objects from the rows of the
+     * describeReferences() SQL statement (MySQL and PostgreSQL)
+     *
+     * @param array<array-key, mixed> $records
+     *
+     * @return array<array-key, ReferenceInterface>
+     */
+    protected function buildReferences(array $records): array
     {
     }
 

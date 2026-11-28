@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Support;
@@ -561,14 +561,6 @@ class Collection implements \Phalcon\Support\Collection\CollectionInterface, \Co
      * @return void
      */
     protected function validateType($value): void
-    {
-    }
-
-    /**
-     * @param mixed $value
-     * @return mixed
-     */
-    private function checkSerializable($value): mixed
     {
     }
 }

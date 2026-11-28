@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Support;
@@ -46,6 +46,8 @@ class Debug
 
     protected bool $hideDocumentRoot = false;
 
+    protected int $outputLevel = 0;
+
     protected \Phalcon\Contracts\Support\Debug\Renderer $renderer;
 
     protected \Phalcon\Support\Debug\ReportBuilder $reportBuilder;
@@ -63,7 +65,7 @@ class Debug
     }
 
     /**
-     * Clears are variables added previously
+     * Clears the variables added previously
      *
      * @return static
      */
@@ -193,7 +195,9 @@ class Debug
     }
 
     /**
-     * Sets if files the exception's backtrace must be showed
+     * Sets the keys to remove from the request and the server data. The
+     * array has a request and a server list of keys. A key matches at every
+     * depth.
      *
      * @phpstan-param support_debug_blacklist_input $blacklist
      * @param array $blacklist

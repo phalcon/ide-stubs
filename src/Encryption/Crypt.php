@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Encryption;
@@ -125,14 +125,14 @@ class Crypt implements \Phalcon\Encryption\Crypt\CryptInterface
     /**
      * @var string
      */
-    protected $cipher = self::DEFAULT_CIPHER;
+    protected $cipher = 'aes-256-cfb';
 
     /**
      * The name of hashing algorithm.
      *
      * @var string
      */
-    protected $hashAlgorithm = self::DEFAULT_ALGORITHM;
+    protected $hashAlgorithm = 'sha256';
 
     /**
      * Memoized `strlen(hash($algo, "", true))` results, keyed by

@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Cli\Router;
@@ -31,7 +31,7 @@ class Route implements \Phalcon\Cli\Router\RouteInterface
     /**
      * @var string
      */
-    protected static $delimiterPath = self::DEFAULT_DELIMITER;
+    protected static $delimiterPath = ' ';
 
     protected static int $uniqueId = 0;
 

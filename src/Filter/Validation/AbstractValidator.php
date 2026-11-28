@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Filter\Validation;
@@ -12,8 +12,9 @@ namespace Phalcon\Filter\Validation;
 use Phalcon\Contracts\Filter\FilterTypes;
 use Phalcon\Filter\Validation;
 use Phalcon\Filter\Validation\Exceptions\FieldNotPrintable;
+use Phalcon\Filter\Validation\Exceptions\InvalidDomainOption;
+use Phalcon\Filter\Validation\Exceptions\InvalidStrictOption;
 use Phalcon\Messages\Message;
-use Phalcon\Support\Helper\Arr\Whitelist;
 
 /**
  * This is a base class for validators
@@ -193,6 +194,26 @@ abstract class AbstractValidator implements \Phalcon\Filter\Validation\Validator
      * @return mixed
      */
     protected function checkArray($value, string $field): mixed
+    {
+    }
+
+    /**
+     * Returns the list of values of the "domain" option for the field
+     *
+     * @param mixed $field
+     * @return array
+     */
+    protected function getDomainOption($field): array
+    {
+    }
+
+    /**
+     * Returns the "strict" option for the field. The default is false.
+     *
+     * @param mixed $field
+     * @return bool
+     */
+    protected function getStrictOption($field): bool
     {
     }
 

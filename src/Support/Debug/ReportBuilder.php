@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Support\Debug;
@@ -12,6 +12,7 @@ namespace Phalcon\Support\Debug;
 use Phalcon\Contracts\Support\SupportTypes;
 use Phalcon\Support\Debug\Report\BacktraceItem;
 use Phalcon\Support\Debug\Report\ExceptionReport;
+use Phalcon\Support\Version;
 use Phalcon\Traits\Php\InfoTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 use ReflectionClass;
@@ -36,6 +37,12 @@ class ReportBuilder
     use \Phalcon\Traits\Php\InfoTrait;
 
 
+    /**
+     * The lines of each file that the current report read
+     *
+     * @var array<string, array<int, string>>
+     */
+    private array $fileLines = [];
 
     /**
      * @phpstan-param support_debug_blacklist $blacklist
@@ -89,6 +96,17 @@ class ReportBuilder
      * @return array
      */
     private function filter(array $source, array $blacklist): array
+    {
+    }
+
+    /**
+     * Reads each file one time for each report. It reads the file only if it
+     * exists and is readable. This prevents a warning for eval()'d code.
+     *
+     * @return array<int, string>
+     * @param string $file
+     */
+    private function readLines(string $file): array
     {
     }
 

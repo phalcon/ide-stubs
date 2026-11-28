@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Html\Escaper;
@@ -36,9 +36,9 @@ class CssEscaper extends \Phalcon\Html\Escaper\AbstractEscaper
     /**
      * @param string $input
      *
-     * @return string
+     * @return string|false
      */
-    private function doEscapeCss(string $input): string
+    private function doEscapeCss(string $input): false|string
     {
     }
 }

@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Queue\Consumer;
@@ -36,12 +36,14 @@ class Worker
     }
 
     /**
-     * Signal handler: requests a graceful stop.
+     * Signal handler: requests a graceful stop. PHP sends the signal
+     * information as the second argument. This method does not use it.
      *
      * @param int $signal
+     * @param array|null $info
      * @return void
      */
-    public function handleSignal(int $signal): void
+    public function handleSignal(int $signal, ?array $info = null): void
     {
     }
 
