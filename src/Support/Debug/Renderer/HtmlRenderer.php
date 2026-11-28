@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Support\Debug\Renderer;
@@ -16,6 +16,7 @@ use Phalcon\Support\Debug\Report\ExceptionReport;
 use Phalcon\Support\Debug\Traits\TemplateAwareTrait;
 use Phalcon\Support\Version;
 use Phalcon\Traits\Support\Helper\Str\InterpolateTrait;
+use ReflectionMethod;
 
 /**
  * Renders an ExceptionReport as the HTML debug page using embedded, overridable
@@ -26,6 +27,7 @@ use Phalcon\Traits\Support\Helper\Str\InterpolateTrait;
  * @phpstan-import-type support_debug_args from SupportTypes
  * @phpstan-import-type support_debug_fragment from SupportTypes
  * @phpstan-import-type support_debug_included_files from SupportTypes
+ * @phpstan-import-type support_debug_previous from SupportTypes
  * @phpstan-import-type support_debug_superglobal from SupportTypes
  * @phpstan-import-type support_debug_variables from SupportTypes
  */
@@ -110,6 +112,27 @@ class HtmlRenderer implements \Phalcon\Contracts\Support\Debug\Renderer
     }
 
     /**
+     * Returns true when the dump() method of the object is public, is not
+     * static, and has no required parameters
+     *
+     * @param object $variable
+     * @return bool
+     */
+    private function canCallDump($variable): bool
+    {
+    }
+
+    /**
+     * Uses the result of dump() only if it is an array
+     *
+     * @param object $variable
+     * @return string
+     */
+    private function dumpObject($variable): string
+    {
+    }
+
+    /**
      * @param int $bytes
      * @return string
      */
@@ -119,6 +142,7 @@ class HtmlRenderer implements \Phalcon\Contracts\Support\Debug\Renderer
 
     /**
      * Frames whose file lives outside a vendor directory are application code.
+     * The check also finds the Windows form, `\vendor\`.
      *
      * @param string|null $file
      * @return bool
@@ -158,6 +182,15 @@ class HtmlRenderer implements \Phalcon\Contracts\Support\Debug\Renderer
      * @return string
      */
     private function renderMemory(\Phalcon\Support\Debug\Report\ExceptionReport $report): string
+    {
+    }
+
+    /**
+     * @phpstan-param list<support_debug_previous> $previousExceptions
+     * @param array $previousExceptions
+     * @return string
+     */
+    private function renderPreviousExceptions(array $previousExceptions): string
     {
     }
 

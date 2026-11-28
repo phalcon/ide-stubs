@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Mvc\Model;
@@ -290,7 +290,8 @@ class Query implements \Phalcon\Mvc\Model\QueryInterface, \Phalcon\Di\InjectionA
     }
 
     /**
-     * Destroys the internal PHQL cache
+     * Destroys the internal PHQL cache, and the parsed statements it is keyed
+     * by
      *
      * @return void
      */
@@ -346,9 +347,9 @@ class Query implements \Phalcon\Mvc\Model\QueryInterface, \Phalcon\Di\InjectionA
     /**
      * Returns the current cache backend instance
      *
-     * @return AdapterInterface
+     * @return CacheInterface|null
      */
-    public function getCache(): AdapterInterface
+    public function getCache(): CacheInterface|null
     {
     }
 

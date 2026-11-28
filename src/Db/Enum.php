@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Db;
@@ -37,7 +37,7 @@ class Enum
     /**
      * @var int
      */
-    const int FETCH_CLASSTYPE = 128;
+    const int FETCH_CLASSTYPE = \PDO::FETCH_CLASSTYPE;
 
     /**
      * @var int
@@ -52,7 +52,7 @@ class Enum
     /**
      * @var int
      */
-    const int FETCH_GROUP = 32;
+    const int FETCH_GROUP = \PDO::FETCH_GROUP;
 
     /**
      * @var int
@@ -92,17 +92,17 @@ class Enum
     /**
      * @var int
      */
-    const int FETCH_PROPS_LATE = 256;
+    const int FETCH_PROPS_LATE = \PDO::FETCH_PROPS_LATE;
 
     /**
      * @var int
      */
-    const int FETCH_SERIALIZE = 512;
+    const int FETCH_SERIALIZE = \PDO::FETCH_SERIALIZE;
 
     /**
      * @var int
      */
-    const int FETCH_UNIQUE = 64;
+    const int FETCH_UNIQUE = \PDO::FETCH_UNIQUE;
 
     /**
      * @var int

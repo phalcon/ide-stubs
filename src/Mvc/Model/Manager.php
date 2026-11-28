@@ -4,11 +4,13 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Mvc\Model;
 
+use Phalcon\Annotations\Exceptions\InvalidSourceTable;
+use Phalcon\Annotations\Models\MetaData\Source;
 use Phalcon\Contracts\Mvc\Model\Relation\CacheKeyProvider;
 use Phalcon\Contracts\Mvc\MvcTypes;
 use Phalcon\Db\Adapter\AdapterInterface;
@@ -694,7 +696,9 @@ class Manager implements \Phalcon\Mvc\Model\ManagerInterface, \Phalcon\Di\Inject
     }
 
     /**
-     * Returns the mapped source for a model
+     * Returns the mapped source for a model. An explicit source takes
+     * precedence over a class-level Source attribute when AttributesReader
+     * is configured, followed by the uncamelized class name.
      *
      * @param \Phalcon\Mvc\ModelInterface $model
      * @return string
@@ -1174,6 +1178,18 @@ class Manager implements \Phalcon\Mvc\Model\ManagerInterface, \Phalcon\Di\Inject
      * @return bool
      */
     private function checkHasRelationship(string $collection, string $modelName, string $modelRelation): bool
+    {
+    }
+
+    /**
+     * Resolves an unset source. Reading attributes is opt-in so the default
+     * docblock reader never parses a model just to determine its table name.
+     *
+     * @throws Exception
+     * @param \Phalcon\Mvc\ModelInterface $model
+     * @return string
+     */
+    private function getDefaultModelSource(\Phalcon\Mvc\ModelInterface $model): string
     {
     }
 

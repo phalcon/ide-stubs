@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Db;
@@ -461,9 +461,9 @@ abstract class Dialect implements \Phalcon\Db\DialectInterface
      * Checks the column type and if not string it returns the type reference
      *
      * @param ColumnInterface $column
-     * @return string
+     * @return int
      */
-    protected function checkColumnType(ColumnInterface $column): string
+    protected function checkColumnType(ColumnInterface $column): int
     {
     }
 

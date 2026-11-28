@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Contracts\Db\Adapter;
@@ -321,6 +321,9 @@ interface Adapter
     /**
      * Returns the n'th field of first row in a SQL query result
      *
+     * Returns false if the query returns no rows. The type of the value
+     * comes from the database driver.
+     *
      * ```php
      * // Getting count of invoices
      * $invoicesCount = $connection->fetchColumn("SELECT COUNT() FROM co_invoices");
@@ -340,9 +343,9 @@ interface Adapter
      * @param string $sqlQuery
      * @param array $placeholders
      * @param mixed $column
-     * @return string|bool
+     * @return mixed
      */
-    public function fetchColumn(string $sqlQuery, array $placeholders = [], $column = 0): bool|string;
+    public function fetchColumn(string $sqlQuery, array $placeholders = [], $column = 0): mixed;
 
     /**
      * Returns the first row in a SQL query result

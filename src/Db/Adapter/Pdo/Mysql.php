@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Db\Adapter\Pdo;
@@ -18,7 +18,6 @@ use Phalcon\Db\Exception;
 use Phalcon\Db\Exceptions\MissingForeignKeyChecks;
 use Phalcon\Db\Index;
 use Phalcon\Db\IndexInterface;
-use Phalcon\Db\Reference;
 use Phalcon\Db\ReferenceInterface;
 
 /**

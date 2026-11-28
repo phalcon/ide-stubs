@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Annotations\Adapter;
@@ -36,6 +36,13 @@ class Stream extends \Phalcon\Annotations\Adapter\AbstractAdapter
 {
     use \Phalcon\Traits\Php\FileTrait;
 
+    /**
+     * The start of each cache file. PHP stops at __halt_compiler(), so a web
+     * request to a cache file shows nothing.
+     *
+     * @var string
+     */
+    const string FILE_HEADER = '<?php __halt_compiler();';
 
     /**
      * @var string
@@ -79,7 +86,9 @@ class Stream extends \Phalcon\Annotations\Adapter\AbstractAdapter
     /**
      * Builds the cache file path. Namespace separators become "_", so a
      * name that itself contains "_" gets a hash suffix; otherwise "A\\B"
-     * and "A_B" would share one file.
+     * and "A_B" would share one file. The name also stops at a NUL byte,
+     * which is in the name of each anonymous class, so a shorter name gets
+     * the hash suffix too.
      *
      * @param string $key
      * @return string

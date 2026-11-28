@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Filter\Validation\Validator\File;
@@ -215,6 +215,31 @@ abstract class AbstractFile extends AbstractValidator
      * @return bool
      */
     protected function checkIsUploadedFile(string $name): bool
+    {
+    }
+
+    /**
+     * Returns the option value ("WIDTHxHEIGHT") of the field, the width and
+     * the height
+     *
+     * @param mixed $field
+     * @param string $name
+     * @return array
+     */
+    protected function getDimensionsOption($field, string $name): array
+    {
+    }
+
+    /**
+     * Returns the size of the uploaded image, or false if the upload is not
+     * valid or the file is not an image. If the file is not an image, appends
+     * the "file is not valid" message.
+     *
+     * @param \Phalcon\Filter\Validation $validation
+     * @param mixed $field
+     * @return array|bool
+     */
+    protected function getUploadedImageSize(\Phalcon\Filter\Validation $validation, $field): bool|array
     {
     }
 }

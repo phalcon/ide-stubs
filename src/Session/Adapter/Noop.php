@@ -4,12 +4,13 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Session\Adapter;
 
 use SessionHandlerInterface;
+use SessionIdInterface;
 use SessionUpdateTimestampHandlerInterface;
 
 /**
@@ -28,7 +29,7 @@ use SessionUpdateTimestampHandlerInterface;
  * $session->setAdapter(new Noop());
  * ```
  */
-class Noop implements \SessionHandlerInterface, \SessionUpdateTimestampHandlerInterface
+class Noop implements \SessionHandlerInterface, \SessionIdInterface, \SessionUpdateTimestampHandlerInterface
 {
     /**
      * Close
@@ -36,6 +37,15 @@ class Noop implements \SessionHandlerInterface, \SessionUpdateTimestampHandlerIn
      * @return bool
      */
     public function close(): bool
+    {
+    }
+
+    /**
+     * Create a new session id
+     *
+     * @return string
+     */
+    public function create_sid(): string
     {
     }
 

@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Html\Link;
@@ -96,13 +96,13 @@ abstract class AbstractLinkProvider
     }
 
     /**
-     * Returns the object hash key
+     * Returns the object id key
      *
      * @phpstan-param object $link
      * @param mixed $link
-     * @return string
+     * @return int
      */
-    protected function getKey($link): string
+    protected function getKey($link): int
     {
     }
 }

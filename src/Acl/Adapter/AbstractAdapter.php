@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Acl\Adapter;
@@ -23,7 +23,7 @@ abstract class AbstractAdapter extends AbstractEventsAware implements \Phalcon\A
      *
      * @var int
      */
-    protected $accessGranted = Enum::DENY;
+    protected $accessGranted = 0;
 
     /**
      * Active access which the list is checking if some role can access it
@@ -46,7 +46,7 @@ abstract class AbstractAdapter extends AbstractEventsAware implements \Phalcon\A
      *
      * @var int
      */
-    protected $defaultAccess = Enum::DENY;
+    protected $defaultAccess = 0;
 
     /**
      * Returns the access which the list is checking if a role can access it

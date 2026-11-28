@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Http\Request\Bag;
@@ -253,9 +253,9 @@ abstract class AbstractBag implements \ArrayAccess, \Countable, \IteratorAggrega
      * subclasses can override it to change key handling
      *
      * @param mixed $key
-     * @return string
+     * @return int|string
      */
-    protected function normalizeKey($key): string
+    protected function normalizeKey($key): int|string
     {
     }
 }

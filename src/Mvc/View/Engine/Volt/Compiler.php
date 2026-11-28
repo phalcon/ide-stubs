@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Mvc\View\Engine\Volt;
@@ -13,6 +13,7 @@ use Closure;
 use Phalcon\Contracts\Mvc\MvcTypes;
 use Phalcon\Di\DiInterface;
 use Phalcon\Di\InjectionAwareInterface;
+use Phalcon\Mvc\View\Engine\Volt\Exceptions\CallNotSupported;
 use Phalcon\Mvc\View\Engine\Volt\Exceptions\CannotOpenCompiledFile;
 use Phalcon\Mvc\View\Engine\Volt\Exceptions\CorruptedStatement;
 use Phalcon\Mvc\View\Engine\Volt\Exceptions\CorruptedStatementWithData;
@@ -248,6 +249,8 @@ class Compiler implements \Phalcon\Di\InjectionAwareInterface
      * @param array $statement
      * @param bool $extendsMode *
      * @phpstan-param mvc_volt_node $statement
+     *
+     * @throws Exception
      * @return string
      */
     public function compileCall(array $statement, bool $extendsMode): string

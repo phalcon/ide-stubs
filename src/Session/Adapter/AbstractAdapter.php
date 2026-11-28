@@ -4,7 +4,7 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Session\Adapter;
@@ -12,6 +12,7 @@ namespace Phalcon\Session\Adapter;
 use Phalcon\Storage\Adapter\AdapterInterface;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 use SessionHandlerInterface;
+use SessionIdInterface;
 use SessionUpdateTimestampHandlerInterface;
 
 /**
@@ -22,7 +23,7 @@ use SessionUpdateTimestampHandlerInterface;
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-abstract class AbstractAdapter implements \SessionHandlerInterface, \SessionUpdateTimestampHandlerInterface
+abstract class AbstractAdapter implements \SessionHandlerInterface, \SessionIdInterface, \SessionUpdateTimestampHandlerInterface
 {
     use \Phalcon\Traits\Support\Helper\Arr\GetTrait;
 
@@ -35,6 +36,15 @@ abstract class AbstractAdapter implements \SessionHandlerInterface, \SessionUpda
      * @return bool
      */
     public function close(): bool
+    {
+    }
+
+    /**
+     * Create a new session id
+     *
+     * @return string
+     */
+    public function create_sid(): string
     {
     }
 

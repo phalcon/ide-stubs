@@ -4,16 +4,14 @@
  *
  * (c) Phalcon Team <team@phalcon.io>
  *
- * For the full copyright and license information, please view the LICENSE.txt
+ * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
 namespace Phalcon\Filter\Validation\Validator\StringLength;
 
 use Phalcon\Contracts\Filter\FilterTypes;
 use Phalcon\Filter\Validation;
-use Phalcon\Filter\Validation\AbstractValidator;
 use Phalcon\Messages\Message;
-use Phalcon\Traits\Php\InfoTrait;
 
 /**
  * Validates that a string has the specified maximum constraints
@@ -68,11 +66,8 @@ use Phalcon\Traits\Php\InfoTrait;
  *
  * @phpstan-import-type filter_validator_options from FilterTypes
  */
-class Max extends AbstractValidator
+class Max extends \Phalcon\Filter\Validation\Validator\StringLength\AbstractStringLength
 {
-    use \Phalcon\Traits\Php\InfoTrait;
-
-
     /**
      * @var string|null
      */
@@ -89,13 +84,14 @@ class Max extends AbstractValidator
     }
 
     /**
-     * Executes the validation
+     * Compares the length of the value with the maximum
      *
      * @param \Phalcon\Filter\Validation $validation
      * @param mixed $field
+     * @param int $length
      * @return bool
      */
-    public function validate(\Phalcon\Filter\Validation $validation, $field): bool
+    protected function validateLength(\Phalcon\Filter\Validation $validation, $field, int $length): bool
     {
     }
 }
