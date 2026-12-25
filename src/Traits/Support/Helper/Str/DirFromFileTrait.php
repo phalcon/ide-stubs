@@ -18,10 +18,12 @@ trait DirFromFileTrait
     /**
      * @param string $file
      * @param bool   $filesystemSafe
+     * @param int    $length         Number of characters in each folder name
+     * @param int    $depth          Maximum number of folder levels (0 = no limit)
      *
      * @return string
      */
-    protected static function toDirFromFile(string $file, bool $filesystemSafe = false): string
+    protected static function toDirFromFile(string $file, bool $filesystemSafe = false, int $length = 2, int $depth = 0): string
     {
     }
 }

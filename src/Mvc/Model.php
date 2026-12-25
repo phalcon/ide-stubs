@@ -2486,4 +2486,18 @@ abstract class Model extends AbstractInjectionAware implements \Phalcon\Mvc\Enti
     protected function validate(\Phalcon\Filter\Validation\ValidationInterface $validator): bool
     {
     }
+
+    /**
+     * Returns the attribute name and the bind type of a column to update.
+     * Returns null when the column is an automatic attribute.
+     *
+     * @param string $field
+     * @param mixed $columnMap
+     * @param array $automaticAttributes
+     * @param array $bindDataTypes
+     * @return array|null
+     */
+    private function getUpdateColumn(string $field, $columnMap, array $automaticAttributes, array $bindDataTypes): array|null
+    {
+    }
 }
