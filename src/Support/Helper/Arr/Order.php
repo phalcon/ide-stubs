@@ -12,7 +12,8 @@ namespace Phalcon\Support\Helper\Arr;
 /**
  * Sorts a collection of arrays or objects by an attribute of the object. It
  * supports ascending/descending sorts but also flags that are identical to
- * the ones used by `ksort` and `krsort`
+ * the ones used by `asort` and `arsort`. Items with an equal attribute stay in
+ * the order of the collection. A null attribute is sorted as an empty string
  */
 class Order
 {
@@ -40,24 +41,26 @@ class Order
     }
 
     /**
-     * @param array<array-key, mixed> $sorted
+     * @param array<array-key, mixed> $values
      * @param string                  $attribute
      * @param mixed                   $item
+     * @param int|string              $index
      *
      * @return array<array-key, mixed>
      */
-    private function checkNonObject(array $sorted, string $attribute, $item): array
+    private function checkNonObject(array $values, string $attribute, $item, $index): array
     {
     }
 
     /**
-     * @param array<array-key, mixed> $sorted
+     * @param array<array-key, mixed> $values
      * @param string                  $attribute
      * @param mixed                   $item
+     * @param int|string              $index
      *
      * @return array<array-key, mixed>
      */
-    private function checkObject(array $sorted, string $attribute, $item): array
+    private function checkObject(array $values, string $attribute, $item, $index): array
     {
     }
 }

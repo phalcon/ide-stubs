@@ -14,6 +14,7 @@ use Phalcon\Contracts\Cli\CliTypes;
 use Phalcon\Dispatcher\AbstractDispatcher as CliDispatcher;
 use Phalcon\Events\ManagerInterface;
 use Phalcon\Filter\FilterInterface;
+use ReflectionMethod;
 
 /**
  * Dispatching is the process of taking the command-line arguments, extracting
@@ -58,6 +59,10 @@ class Dispatcher extends \Phalcon\Dispatcher\AbstractDispatcher implements \Phal
      * The CLI options collected by the dispatcher are appended to the
      * positional `parameters` before the call, so a task action receives any
      * options as trailing arguments after its declared parameters.
+     *
+     * An option with an integer key goes after the parameters, by position.
+     * An option with a name goes to the parameter with the same name. The
+     * dispatcher removes each option that the action cannot accept by name.
      *
      * @param mixed $handler
      * @param string $actionMethod

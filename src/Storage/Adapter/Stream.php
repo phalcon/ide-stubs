@@ -41,6 +41,10 @@ class Stream extends \Phalcon\Storage\Adapter\AbstractAdapter
     use \Phalcon\Traits\Php\FileTrait;
 
 
+    protected int $dirChunkLength = 2;
+
+    protected int $dirDepth = 0;
+
     protected string $prefix = 'ph-strm';
 
     protected string $storageDir = '';

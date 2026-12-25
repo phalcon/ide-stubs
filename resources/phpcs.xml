@@ -9,5 +9,10 @@
         <exclude name="PSR1.Files.SideEffects.FoundWithSymbols"/>
         <exclude name="PSR2.Classes.PropertyDeclaration.Underscore"/>
     </rule>
+    <!-- create_sid() is the name that SessionIdInterface requires. -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
+        <exclude-pattern>*/src/Session/Adapter/AbstractAdapter.php</exclude-pattern>
+        <exclude-pattern>*/src/Session/Adapter/Noop.php</exclude-pattern>
+    </rule>
     <file>../src</file>
 </ruleset>
